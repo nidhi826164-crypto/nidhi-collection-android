@@ -1,38 +1,15 @@
-# Nidhi Collection Android starter (Hindi + English foundation)
+# Nidhi Collection Android Starter
 
-## Important status
-This is a **starter source project**, not a finished business app and not an APK.
-It currently builds a basic Android screen. Sales/Purchase/Stock forms, reports,
-role enforcement, phone OTP flow, and Firestore data operations still need to be
-implemented and tested before real business use.
+This is a minimal Android starter project for Nidhi Collection.
 
-## Firebase setup
-1. Firebase Console -> Project settings -> Your apps -> Add app -> Android.
-2. Android package name must be exactly: `com.nidhicollection.app`
-3. Download `google-services.json` and place it in the `app/` folder.
-4. Authentication -> Sign-in providers -> Phone must be enabled.
-5. Firestore should remain in locked/production mode until correct security rules
-   are deployed. Do not publish permissive rules.
+## Build APK on GitHub
+1. Upload the contents of this ZIP directly to the root of your GitHub repository (do not upload the ZIP itself and do not put these files inside another folder).
+2. Keep the repository's default branch named `main`.
+3. Open the **Actions** tab.
+4. Select **Build Android APK** and choose **Run workflow**, or push a new commit.
+5. When the run succeeds, open the run and download the `Nidhi-Collection-APK` artifact.
 
-## Build using GitHub Actions from a phone
-1. Create a private GitHub repository.
-2. Upload the contents of this ZIP (not the ZIP itself) to the repository root.
-3. Add `google-services.json` inside `app/` using GitHub's file upload interface.
-   Treat it as configuration; never upload service-account private keys.
-4. Open Actions -> Build Android APK -> Run workflow.
-5. When successful, open the workflow run -> Artifacts -> download
-   `Nidhi-Collection-debug-apk`.
-6. Install the APK on your Android phone. Android may ask permission to install
-   apps from that browser/file manager.
+This project uses the installed Gradle command in GitHub Actions, so a `gradlew` wrapper file is not required.
 
-## Firebase OTP note
-Phone OTP on Android requires the app's SHA-1 and SHA-256 fingerprints to be
-registered in Firebase Project settings. The GitHub workflow can be extended
-to print Gradle signing fingerprints; configure these in Firebase before
-testing OTP. SMS delivery and Firebase quotas/region policy apply.
-
-## Security
-The initial Firestore rules `allow read, write: if false` deny all client access.
-Keep them that way until the app's authentication UID mapping and tested
-Owner/Employee rules are implemented. A Firestore document field such as
-`role: Owner` alone does not securely grant Owner access.
+## Important
+This is only a starter screen that proves the Android project can build. It is NOT yet the complete business app. Sales, Purchase, Cash, UPI, Stock, Profit-Loss, reports, Firebase OTP login, cloud sync, and owner/employee permissions still need to be implemented and tested.
